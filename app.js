@@ -115,7 +115,10 @@ async function fetchCrewData() {
         const response = await fetch(API_ENDPOINTS.ISS_CREW);
         if (!response.ok) throw new Error('Failed to fetch crew data');
 
-        const data = await response.json();
+        const proxyData = await response.json();
+        // Extraemos los datos reales del contenido del proxy
+        const data = JSON.parse(proxyData.contents); 
+        
         updateCrewDisplay(data);
     } catch (error) {
         console.error('Error fetching crew data:', error);
