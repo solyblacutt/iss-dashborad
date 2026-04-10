@@ -4,7 +4,8 @@
 // Configuration
 const API_ENDPOINTS = {
     ISS_POSITION: 'https://api.wheretheiss.at/v1/satellites/25544',
-    ISS_CREW: 'http://api.open-notify.org/astros.json'
+// Usamos un proxy para evitar errores de CORS y Mixed Content
+ISS_CREW: 'https://api.allorigins.win/get?url=' + encodeURIComponent('http://api.open-notify.org/astros.json')
 };
 
 const REFRESH_INTERVAL = 5000; // 5 seconds
