@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISS Dashboard - Live Tracking</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="iss-icon">🛰️</div>
+                    <div class="title">
+                        <h1>ISS DASHBOARD</h1>
+                        <p class="subtitle">International Space Station Live Tracking</p>
+                    </div>
+                </div>
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    <span>LIVE</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="main-grid">
+            <!-- Map Section -->
+            <section class="map-section">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2><span class="icon">🌍</span> Live Position</h2>
+                        <div class="update-indicator">
+                            <span class="pulse"></span>
+                            <span id="last-update">Updating...</span>
+                        </div>
+                    </div>
+                    <div id="iss-map"></div>
+                    <div class="coordinates-display">
+                        <div class="coord-item">
+                            <span class="label">LATITUDE</span>
+                            <span class="value" id="latitude">--.----</span>
+                        </div>
+                        <div class="coord-item">
+                            <span class="label">LONGITUDE</span>
+                            <span class="value" id="longitude">--.----</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Sidebar -->
+            <aside class="sidebar">
+                <!-- Orbital Parameters -->
+                <section class="orbital-section">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2><span class="icon">🔭</span> Orbital Parameters</h2>
+                        </div>
+                        <div class="orbital-grid">
+                            <div class="orbital-card">
+                                <div class="orbital-icon">📏</div>
+                                <div class="orbital-info">
+                                    <span class="orbital-label">Altitude</span>
+                                    <span class="orbital-value" id="altitude">--.-</span>
+                                    <span class="orbital-unit">km</span>
+                                </div>
+                            </div>
+                            <div class="orbital-card">
+                                <div class="orbital-icon">⚡</div>
+                                <div class="orbital-info">
+                                    <span class="orbital-label">Velocity</span>
+                                    <span class="orbital-value" id="velocity">--.-</span>
+                                    <span class="orbital-unit">km/s</span>
+                                </div>
+                            </div>
+                            <div class="orbital-card">
+                                <div class="orbital-icon">🔄</div>
+                                <div class="orbital-info">
+                                    <span class="orbital-label">Orbit Period</span>
+                                    <span class="orbital-value" id="period">--.-</span>
+                                    <span class="orbital-unit">min</span>
+                                </div>
+                            </div>
+                            <div class="orbital-card">
+                                <div class="orbital-icon">🌡️</div>
+                                <div class="orbital-info">
+                                    <span class="orbital-label">Orbits/Day</span>
+                                    <span class="orbital-value" id="orbits-per-day">--.-</span>
+                                    <span class="orbital-unit">orbits</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Crew Section -->
+                <section class="crew-section">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2><span class="icon">👨‍🚀</span> Crew Manifest</h2>
+                            <span class="crew-count" id="crew-count">-- astronauts</span>
+                        </div>
+                        <div class="crew-list" id="crew-list">
+                            <div class="loading-crew">Loading crew data...</div>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>Data sources: <a href="https://wheretheiss.at/w/developer" target="_blank">WhereTheISS.at</a> | <a href="https://open-notify.org/Open-Notify-API/People-In-Space/" target="_blank">Open Notify API</a></p>
+                <p class="refresh-info">Auto-refreshes every 5 seconds</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
